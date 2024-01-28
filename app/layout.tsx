@@ -1,11 +1,16 @@
-import "./globals.css";
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import Header from "./components/Header";
-import "@radix-ui/themes/styles.css";
 import { Theme, ThemePanel } from "@radix-ui/themes";
+import { Roboto } from "next/font/google";
 
-const inter = Inter({ subsets: ["latin"] });
+import "@radix-ui/themes/styles.css";
+import "./globals.css";
+
+const roboto = Roboto({
+  weight: "400",
+  subsets: ["latin"],
+});
 
 export const metadata: Metadata = {
   title: "Issue Tracker",
@@ -19,11 +24,13 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className={inter.className}>
+      <body className={roboto.className}>
         <Theme>
           <Header />
-          {children}
-          {/* <ThemePanel /> */}
+          <main className="m-5">
+            {children}
+            {/* <ThemePanel /> */}
+          </main>
         </Theme>
       </body>
     </html>
