@@ -4,7 +4,6 @@ import { useRouter } from "next/navigation";
 import { TextField, Button, Text } from "@radix-ui/themes";
 import { useForm, Controller } from "react-hook-form";
 import SimpleMDE from "react-simplemde-editor";
-import { AiOutlineLoading } from "react-icons/ai";
 import { zodResolver } from "@hookform/resolvers/zod";
 
 import MESSAGE from "@/app/constants/messages";
@@ -16,6 +15,7 @@ import "easymde/dist/easymde.min.css";
 import FormError from "@/app/components/FormError";
 import Alert from "@/app/components/Alert";
 import { z } from "zod";
+import Loading from "@/app/components/Loading";
 
 // interface IssueForm {
 //   title: String;
@@ -34,7 +34,6 @@ interface AlertProps {
 const NewIssue = () => {
   const [loading, setLoading] = useState(false);
   const [alert, setAlert] = useState<AlertProps | null>(null);
-  const [validations, setValidations] = useState<AlertProps[]>([]);
   const {
     register,
     control,
@@ -46,7 +45,6 @@ const NewIssue = () => {
   const router = useRouter();
 
   const onSubmit = async (data: IssueForm) => {
-    setValidations([]);
     const validation = createIssueSchema.safeParse(data);
     if (validation.success) {
       setLoading(true);
@@ -75,7 +73,7 @@ const NewIssue = () => {
         />
         <FormError>{errors?.description?.message}</FormError>
         <Button>
-          {loading && <AiOutlineLoading className="animate-spin" />}
+          <Loading loading={loading} />
           Save Issue
         </Button>
       </form>
