@@ -7,9 +7,9 @@ import SimpleMDE from "react-simplemde-editor";
 import { zodResolver } from "@hookform/resolvers/zod";
 
 import MESSAGE from "@/app/constants/messages";
-import axios from "@/app/services/axios";
 import CONFIG from "@/app/constants/constants";
 
+import { createIssue } from "@/app/services/issues.api";
 import createIssueSchema from "@/app/schemas/validations";
 import "easymde/dist/easymde.min.css";
 import FormError from "@/app/components/FormError";
@@ -48,7 +48,7 @@ const NewIssue = () => {
     const validation = createIssueSchema.safeParse(data);
     if (validation.success) {
       setLoading(true);
-      let response = await axios.post(CONFIG.APIS.ISSUE, data);
+      let response = await createIssue(data);
       console.log(response);
       setLoading(false);
       if (response.status === 201) router.push(CONFIG.ROUTES.ISSUES);
