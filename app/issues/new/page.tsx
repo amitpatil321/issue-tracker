@@ -10,7 +10,7 @@ import MESSAGE from "@/app/constants/messages";
 import axios from "@/app/services/axios";
 import CONFIG from "@/app/constants/constants";
 
-import createIssueSchema from "@/app/constants/validations";
+import createIssueSchema from "@/app/schemas/validations";
 import "easymde/dist/easymde.min.css";
 import Alert from "@/app/components/Alert";
 

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 
-import createIssueSchema from "@/app/constants/validations";
+import createIssueSchema from "@/app/schemas/validations";
 import prisma from "@/prisma/client";
 
 export async function POST(request: NextRequest) {
