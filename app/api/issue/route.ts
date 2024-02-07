@@ -1,11 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
-import { z } from "zod";
-import prisma from "@/prisma/client"
 
-const createIssueSchema = z.object({
-    title: z.string().min(3, "Title too small").max(255, "Title should be less than 255 characters long"),
-    description: z.string().min(3, "Description is too small").max(255, "Description should be less than 255 characters long")
-})
+import createIssueSchema from "@/app/constants/validations";
+import prisma from "@/prisma/client";
 
 export async function POST(request: NextRequest) {
     try {
