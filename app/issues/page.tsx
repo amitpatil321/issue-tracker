@@ -1,4 +1,3 @@
-"use client";
 import React from "react";
 import { Button } from "@radix-ui/themes";
 import { FaPlus } from "react-icons/fa";
