@@ -1,9 +1,9 @@
-import React from "react";
 import { Table } from "@radix-ui/themes";
+import Link from "@/app/components/Link";
 
-import prisma from "@/prisma/client";
-import CONFIG from "@/app/constants/constants";
 import StatusBadge from "@/app/components/StatusBadge";
+import CONFIG from "@/app/constants/constants";
+import prisma from "@/prisma/client";
 
 const ListIssues = async () => {
 	const issues = await prisma.issue.findMany();
@@ -28,7 +28,9 @@ const ListIssues = async () => {
 						return (
 							<Table.Row>
 								<Table.Cell>
-									{eachIssue.title}
+									<Link href={`${CONFIG.ROUTES.ISSUES}/${eachIssue.id}`}>
+										{eachIssue.title}
+									</Link>
 									<div className="block md:hidden">
 										<StatusBadge status={eachIssue.status} />
 									</div>
