@@ -1,19 +1,23 @@
 import { Status } from "@prisma/client";
-import React from "react";
 import { Badge } from "@radix-ui/themes";
 
 interface StatusBadgeProps {
 	status: Status;
+	className?: string;
 }
 
-const StatusBadge = ({ status }: StatusBadgeProps) => {
+const StatusBadge = ({ status, className }: StatusBadgeProps) => {
 	const colors: { [key in Status]: string } = {
 		OPEN: "red",
 		IN_PROGRESS: "blue",
 		CLOSED: "green",
 	};
 
-	return <Badge color={colors[status]}>{status}</Badge>;
+	return (
+		<Badge color={colors[status]} className={className}>
+			{status}
+		</Badge>
+	);
 };
 
 export default StatusBadge;
