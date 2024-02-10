@@ -27,58 +27,58 @@ import Loading from "@/app/components/Loading";
 type IssueForm = z.infer<typeof createIssueSchema>;
 
 interface AlertProps {
-  type: "error" | "success" | "info" | "warning";
-  message: String;
+	type: "error" | "success" | "info" | "warning";
+	message: String;
 }
 
 const NewIssue = () => {
-  const [loading, setLoading] = useState(false);
-  const [alert, setAlert] = useState<AlertProps | null>(null);
-  const {
-    register,
-    control,
-    handleSubmit,
-    formState: { errors },
-  } = useForm<IssueForm>({
-    resolver: zodResolver(createIssueSchema),
-  });
-  const router = useRouter();
+	const [loading, setLoading] = useState(false);
+	const [alert, setAlert] = useState<AlertProps | null>(null);
+	const {
+		register,
+		control,
+		handleSubmit,
+		formState: { errors },
+	} = useForm<IssueForm>({
+		resolver: zodResolver(createIssueSchema),
+	});
+	const router = useRouter();
 
-  const onSubmit = async (data: IssueForm) => {
-    const validation = createIssueSchema.safeParse(data);
-    if (validation.success) {
-      setLoading(true);
-      let response = await createIssue(data);
-      console.log(response);
-      setLoading(false);
-      if (response.status === 201) router.push(CONFIG.ROUTES.ISSUES);
-      else setAlert({ type: "error", message: MESSAGE.ISSUE_CREATE_FAILED });
-    }
-  };
+	const onSubmit = async (data: IssueForm) => {
+		const validation = createIssueSchema.safeParse(data);
+		if (validation.success) {
+			setLoading(true);
+			let response = await createIssue(data);
+			console.log(response);
+			setLoading(false);
+			if (response.status === 201) router.push(CONFIG.ROUTES.ISSUES);
+			else setAlert({ type: "error", message: MESSAGE.ISSUE_CREATE_FAILED });
+		}
+	};
 
-  return (
-    <div className="max-w-4xl">
-      {alert && <Alert type={alert.type} message={alert.message} />}
-      <form onSubmit={handleSubmit(onSubmit)} className="space-y-3">
-        <TextField.Root>
-          <TextField.Input placeholder="Issue title" {...register("title")} />
-        </TextField.Root>
-        <FormError>{errors?.title?.message}</FormError>
-        <Controller
-          name="description"
-          control={control}
-          render={({ field }) => (
-            <SimpleMDE placeholder="Issue description" {...field} />
-          )}
-        />
-        <FormError>{errors?.description?.message}</FormError>
-        <Button>
-          <Loading loading={loading} />
-          Save Issue
-        </Button>
-      </form>
-    </div>
-  );
+	return (
+		<div className="max-w-4xl">
+			{alert && <Alert type={alert.type} message={alert.message} />}
+			<form onSubmit={handleSubmit(onSubmit)} className="space-y-3">
+				<TextField.Root>
+					<TextField.Input placeholder="Issue title" {...register("title")} />
+				</TextField.Root>
+				<FormError>{errors?.title?.message}</FormError>
+				<Controller
+					name="description"
+					control={control}
+					render={({ field }) => (
+						<SimpleMDE placeholder="Issue description" {...field} />
+					)}
+				/>
+				<FormError>{errors?.description?.message}</FormError>
+				<Button>
+					<Loading loading={loading} />
+					Save Issue
+				</Button>
+			</form>
+		</div>
+	);
 };
 
 export default NewIssue;
