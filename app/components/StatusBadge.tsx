@@ -14,7 +14,7 @@ const StatusBadge = ({ status, className }: StatusBadgeProps) => {
 	};
 
 	return (
-		<Badge color={colors[status]} className={className}>
+		<Badge color={colors[status] as any} className={className}>
 			{status}
 		</Badge>
 	);

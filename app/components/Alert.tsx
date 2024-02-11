@@ -18,7 +18,7 @@ const Alert: React.FC<AlertProps> = ({ type, message }) => {
 	const alert = types[type];
 
 	return (
-		<Callout.Root color={alert.color} className="mb-2">
+		<Callout.Root color={alert.color as any} className="mb-2">
 			<Callout.Icon>{alert?.icon}</Callout.Icon>
 			<Callout.Text>{message || null}</Callout.Text>
 		</Callout.Root>
