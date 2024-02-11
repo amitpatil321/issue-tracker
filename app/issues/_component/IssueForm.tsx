@@ -1,10 +1,11 @@
 "use client";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Button, TextField } from "@radix-ui/themes";
+import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
-import SimpleMDE from "react-simplemde-editor";
+// import SimpleMDE from "react-simplemde-editor";
 
 import CONFIG from "@/app/constants/constants";
 import MESSAGE from "@/app/constants/messages";
@@ -15,8 +16,13 @@ import Loading from "@/app/components/Loading";
 import issueScheme from "@/app/schemas/validations";
 import { createIssue, updateIssue } from "@/app/services/issues.api";
 import { Issue } from "@prisma/client";
-import "easymde/dist/easymde.min.css";
 import { z } from "zod";
+
+const SimpleMDE = dynamic(() => import("react-simplemde-editor"), {
+	ssr: false,
+});
+
+import "easymde/dist/easymde.min.css";
 
 // interface IssueForm {
 //   title: String;
