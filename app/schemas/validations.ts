@@ -1,6 +1,6 @@
 import z from "zod";
 
-const createIssueSchema = z.object({
+const issueScheme = z.object({
     title: z
         .string({ required_error: "Title required" })
         .min(3, { message: "Title is too small" })
@@ -11,4 +11,4 @@ const createIssueSchema = z.object({
         .max(255, { message: "Description should be less than 255 characters long" })
 });
 
-export default createIssueSchema;
+export default issueScheme;

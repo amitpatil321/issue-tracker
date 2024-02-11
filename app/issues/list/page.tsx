@@ -9,14 +9,14 @@ const ListIssues = async () => {
 	const issues = await prisma.issue.findMany();
 
 	return (
-		<Table.Root variant="surface" className="mt-4">
+		<Table.Root variant="surface" className="mt-4 max-w-4xl">
 			<Table.Header>
 				<Table.Row>
-					<Table.ColumnHeaderCell>Issue</Table.ColumnHeaderCell>
-					<Table.ColumnHeaderCell className="hidden md:table-cell">
+					<Table.ColumnHeaderCell width="70%">Issue</Table.ColumnHeaderCell>
+					<Table.ColumnHeaderCell width="10%" className="hidden md:table-cell">
 						Status
 					</Table.ColumnHeaderCell>
-					<Table.ColumnHeaderCell className="hidden md:table-cell">
+					<Table.ColumnHeaderCell width="20%" className="hidden md:table-cell">
 						Created On
 					</Table.ColumnHeaderCell>
 				</Table.Row>
@@ -26,7 +26,7 @@ const ListIssues = async () => {
 				{!!issues?.length &&
 					issues?.map((eachIssue) => {
 						return (
-							<Table.Row>
+							<Table.Row key={eachIssue.id}>
 								<Table.Cell>
 									<Link href={`${CONFIG.ROUTES.ISSUES}/${eachIssue.id}`}>
 										{eachIssue.title}
@@ -48,5 +48,7 @@ const ListIssues = async () => {
 		</Table.Root>
 	);
 };
+
+export const dynamic = "force-dynamic";
 
 export default ListIssues;
