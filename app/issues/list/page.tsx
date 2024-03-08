@@ -5,9 +5,10 @@ import StatusBadge from "@/app/components/StatusBadge";
 import CONFIG from "@/app/constants/constants";
 import prisma from "@/prisma/client";
 
+export const dynamic = "force-dynamic";
+
 const ListIssues = async () => {
 	const issues = await prisma.issue.findMany();
-
 	return (
 		<Table.Root variant="surface" className="mt-4 max-w-4xl">
 			<Table.Header>
@@ -21,9 +22,8 @@ const ListIssues = async () => {
 					</Table.ColumnHeaderCell>
 				</Table.Row>
 			</Table.Header>
-
 			<Table.Body>
-				{!!issues?.length &&
+				{!!issues?.length ? (
 					issues?.map((eachIssue) => {
 						return (
 							<Table.Row key={eachIssue.id}>
@@ -43,12 +43,15 @@ const ListIssues = async () => {
 								</Table.Cell>
 							</Table.Row>
 						);
-					})}
+					})
+				) : (
+					<div className="w-full p-2 text-center font-bold">
+						No issue found! Lets start adding new.
+					</div>
+				)}
 			</Table.Body>
 		</Table.Root>
 	);
 };
-
-export const dynamic = "force-dynamic";
 
 export default ListIssues;

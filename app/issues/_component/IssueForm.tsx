@@ -61,10 +61,8 @@ const IssueForm = ({ issue }: Props) => {
 			setLoading(true);
 			let response = null;
 			if (issue) {
-				console.log("if");
 				response = await updateIssue(issue.id, data);
 			} else {
-				console.log("else");
 				response = await createIssue(data);
 			}
 			setLoading(false);
@@ -74,7 +72,7 @@ const IssueForm = ({ issue }: Props) => {
 
 			if (response.status === expectedStatus) {
 				router.push(CONFIG.ROUTES.ISSUES);
-				router.refresh();
+				router.refresh(); // this will clean the cashe for given route and show fresh data
 			} else setAlert({ type: "error", message: MESSAGE.ISSUE_CREATE_FAILED });
 		}
 	};
