@@ -8,3 +8,7 @@ export async function createIssue(data) {
 export async function updateIssue(issueId, data) {
 	return await axios.patch(`${CONFIG.APIS.ISSUE}/${issueId}`, data);
 }
+
+export async function deleteIssue(issueId) {
+	return await axios.delete(`${CONFIG.APIS.ISSUE}/${issueId}`);
+}

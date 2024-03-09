@@ -1,6 +1,7 @@
-import { Table } from "@radix-ui/themes";
+import { Table, Callout } from "@radix-ui/themes";
 import Link from "@/app/components/Link";
 
+import { InfoCircledIcon } from "@radix-ui/react-icons";
 import StatusBadge from "@/app/components/StatusBadge";
 import CONFIG from "@/app/constants/constants";
 import prisma from "@/prisma/client";
@@ -45,7 +46,13 @@ const ListIssues = async () => {
 						);
 					})
 				) : (
-					<div className="w-full p-2 text-center font-bold">
+					// <Callout.Root color="blue">
+					// 	<Callout.Icon>
+					// 		<InfoCircledIcon />
+					// 	</Callout.Icon>
+					// 	<Callout.Text>No issue found! Lets start adding new.</Callout.Text>
+					// </Callout.Root>
+					<div className="text-center font-bold p-2">
 						No issue found! Lets start adding new.
 					</div>
 				)}

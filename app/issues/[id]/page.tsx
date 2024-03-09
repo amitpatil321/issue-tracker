@@ -1,12 +1,14 @@
-import StatusBadge from "@/app/components/StatusBadge";
 import prisma from "@/prisma/client";
+import { Pencil2Icon } from "@radix-ui/react-icons";
 import { Button, Card, Flex, Heading } from "@radix-ui/themes";
 import { notFound } from "next/navigation";
 import Markdown from "react-markdown";
-import { Pencil2Icon } from "@radix-ui/react-icons";
-import Link from "@/app/components/Link";
 
 import CONFIG from "@/app/constants/constants";
+
+import DeleteButton from "@/app/components/DeleteButton";
+import Link from "@/app/components/Link";
+import StatusBadge from "@/app/components/StatusBadge";
 
 interface Props {
 	params: { id: string };
@@ -23,6 +25,8 @@ const viewIssue = async ({ params }: Props) => {
 
 	if (!issue) notFound();
 
+	const DeleteIssueButton = () => <DeleteButton issueId={issue.id} />;
+
 	return (
 		<div className="max-w-4xl">
 			<Flex justify="between" align="center">
@@ -30,7 +34,10 @@ const viewIssue = async ({ params }: Props) => {
 					{issue.title}
 				</Heading>
 				<div className="hidden md:block" style={{ flex: "0 0 auto" }}>
-					<EditButton issueId={issue.id} />
+					<Flex align="center" gap="3">
+						<EditButton issueId={issue.id} />
+						<DeleteIssueButton />
+					</Flex>
 				</div>
 			</Flex>
 			<hr />
@@ -42,7 +49,10 @@ const viewIssue = async ({ params }: Props) => {
 				<Markdown>{issue.description}</Markdown>
 			</Card>
 			<div className="block mt-4 md:hidden">
-				<EditButton issueId={issue.id} />
+				<Flex align="center" gap="3">
+					<EditButton issueId={issue.id} />
+					<DeleteIssueButton />
+				</Flex>
 			</div>
 		</div>
 	);
