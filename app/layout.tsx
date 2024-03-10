@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Roboto } from "next/font/google";
 
 import Header from "./components/Header";
+import AuthProvider from "@/app/auth/Provider";
 
 import "@radix-ui/themes/styles.css";
 import "./globals.css";
@@ -25,10 +26,12 @@ export default function RootLayout({
 	return (
 		<html lang="en">
 			<body className={roboto.className}>
-				<Theme>
-					<Header />
-					<main className="m-5">{children}</main>
-				</Theme>
+				<AuthProvider>
+					<Theme>
+						<Header />
+						<main className="m-5">{children}</main>
+					</Theme>
+				</AuthProvider>
 			</body>
 		</html>
 	);
