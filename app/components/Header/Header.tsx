@@ -1,22 +1,21 @@
 "use client";
-import Link from "next/link";
-import React from "react";
-import { FaBug } from "react-icons/fa";
-import { useSession } from "next-auth/react";
-import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 import * as Avatar from "@radix-ui/react-avatar";
+import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
+import { signIn, useSession } from "next-auth/react";
+import Link from "next/link";
+import { FaBug } from "react-icons/fa";
 
-import "./Header.css";
-import CONFIG from "@/app/constants/constants";
 import Loading from "@/app/components/Loading";
+import CONFIG from "@/app/constants/constants";
+import "./Header.css";
 
 const Header = () => {
 	return (
-		<nav className="flex space-x-4 h-16 border-b mb-5 px-5 items-center">
+		<nav className="flex items-center space-x-4 mb-5 px-5 border-b h-16">
 			<Link href="/">
 				<FaBug size="24" />
 			</Link>
-			<div className="flex w-full justify-between">
+			<div className="flex justify-between w-full">
 				<div>
 					<ul className="flex space-x-4">
 						<li>
@@ -27,11 +26,7 @@ const Header = () => {
 						</li>
 					</ul>
 				</div>
-				{status !== "loading" && (
-					<div>
-						<DropDown />
-					</div>
-				)}
+				<DropDown />
 			</div>
 		</nav>
 	);
@@ -41,21 +36,28 @@ const DropDown = () => {
 	const { data: session, status } = useSession();
 
 	if (status === "loading") return <Loading loading />;
-	if (status === "unauthenticated")
-		return <Link href={CONFIG.ROUTES.SIGNIN}>Login</Link>;
+	if (status === "unauthenticated" || !session?.user)
+		return (
+			<button onClick={() => signIn("google", { callbackUrl: "/" })}>
+				Login
+			</button>
+		);
+	// return <Link href={CONFIG.ROUTES.SIGNIN}>Login</Link>;
+
+	const { image, name } = session.user;
 
 	return (
 		<DropdownMenu.Root>
 			<DropdownMenu.Trigger asChild>
-				<button className="IconButton" aria-label="Customise options">
+				<button className="IconButton" aria-label="User menu">
 					<Avatar.Root className="AvatarRoot">
 						<Avatar.Image
 							className="AvatarImage"
-							src={session?.user!.image!}
-							alt={session?.user!.name!}
+							src={image ?? "/default-avatar.png"}
+							alt={name ?? "User"}
 						/>
 						<Avatar.Fallback className="AvatarFallback" delayMs={600}>
-							{session?.user!.name![0]}
+							{name?.[0] ?? "?"}
 						</Avatar.Fallback>
 					</Avatar.Root>
 				</button>
@@ -63,7 +65,7 @@ const DropDown = () => {
 			<DropdownMenu.Portal>
 				<DropdownMenu.Content className="DropdownMenuContent" sideOffset={5}>
 					<DropdownMenu.Item className="DropdownMenuItem">
-						{session?.user?.name}
+						{name}
 					</DropdownMenu.Item>
 					<DropdownMenu.Item className="DropdownMenuItem">
 						<Link href={CONFIG.ROUTES.SIGNOUT}>Logout</Link>
