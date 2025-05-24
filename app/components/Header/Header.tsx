@@ -1,12 +1,12 @@
 "use client";
 import * as Avatar from "@radix-ui/react-avatar";
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
-import { signIn, useSession } from "next-auth/react";
+import { useSession } from "next-auth/react";
 import Link from "next/link";
 import { FaBug } from "react-icons/fa";
 
-import Loading from "@/app/components/Loading";
 import CONFIG from "@/app/constants/constants";
+import { Skeleton } from "@radix-ui/themes";
 import "./Header.css";
 
 const Header = () => {
@@ -35,14 +35,15 @@ const Header = () => {
 const DropDown = () => {
 	const { data: session, status } = useSession();
 
-	if (status === "loading") return <Loading loading />;
+	// if (status === "loading") return <Loading loading />;
+	if (status === "loading") return <Skeleton>Loading</Skeleton>;
 	if (status === "unauthenticated" || !session?.user)
-		return (
-			<button onClick={() => signIn("google", { callbackUrl: "/" })}>
-				Login
-			</button>
-		);
-	// return <Link href={CONFIG.ROUTES.SIGNIN}>Login</Link>;
+		// return (
+		// 	<button onClick={() => signIn("google", { callbackUrl: "/" })}>
+		// 		Login
+		// 	</button>
+		// );
+		return <Link href={CONFIG.ROUTES.SIGNIN}>Login</Link>;
 
 	const { image, name } = session.user;
 
@@ -55,6 +56,7 @@ const DropDown = () => {
 							className="AvatarImage"
 							src={image ?? "/default-avatar.png"}
 							alt={name ?? "User"}
+							referrerPolicy="no-referrer"
 						/>
 						<Avatar.Fallback className="AvatarFallback" delayMs={600}>
 							{name?.[0] ?? "?"}
