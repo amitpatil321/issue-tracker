@@ -1,7 +1,7 @@
 "use client";
 import * as Avatar from "@radix-ui/react-avatar";
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
-import { useSession } from "next-auth/react";
+import { signIn, useSession } from "next-auth/react";
 import Link from "next/link";
 import { FaBug } from "react-icons/fa";
 
@@ -38,12 +38,12 @@ const DropDown = () => {
 	// if (status === "loading") return <Loading loading />;
 	if (status === "loading") return <Skeleton>Loading</Skeleton>;
 	if (status === "unauthenticated" || !session?.user)
-		// return (
-		// 	<button onClick={() => signIn("google", { callbackUrl: "/" })}>
-		// 		Login
-		// 	</button>
-		// );
-		return <Link href={CONFIG.ROUTES.SIGNIN}>Login</Link>;
+		return (
+			<button onClick={() => signIn("google", { callbackUrl: "/" })}>
+				Login
+			</button>
+		);
+	// return <Link href={CONFIG.ROUTES.SIGNIN}>Login</Link>;
 
 	const { image, name } = session.user;
 
